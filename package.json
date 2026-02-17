@@ -1,0 +1,56 @@
+{
+  "name": "marker-tool-timecode",
+  "version": "0.1.0",
+  "description": "Desktop marker and timecode tool (Electron + React + TypeScript)",
+  "main": "dist/main/main/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev:renderer": "vite --config src/renderer/vite.config.ts",
+    "build:renderer": "vite build --config src/renderer/vite.config.ts",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build": "npm run build:renderer && npm run build:main",
+    "dist:mac": "npm run build && electron-builder --mac dir",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "midi": "^2.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "wavesurfer.js": "^7.8.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "build": {
+    "appId": "com.codex.markertool",
+    "productName": "Marker Tool + Timecode",
+    "asar": true,
+    "asarUnpack": [
+      "analyzer/**"
+    ],
+    "npmRebuild": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "analyzer/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "category": "public.app-category.music"
+    }
+  }
+}

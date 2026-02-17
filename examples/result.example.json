@@ -1,0 +1,48 @@
+{
+  "segments": [
+    {"start": 0.0, "end": 16.2, "label": "intro", "confidence": 0.71},
+    {"start": 16.2, "end": 44.8, "label": "verse", "confidence": 0.79},
+    {"start": 44.8, "end": 72.1, "label": "chorus", "confidence": 0.87},
+    {"start": 72.1, "end": 96.0, "label": "verse", "confidence": 0.76},
+    {"start": 96.0, "end": 123.4, "label": "chorus", "confidence": 0.9},
+    {"start": 123.4, "end": 142.0, "label": "bridge", "confidence": 0.61},
+    {"start": 142.0, "end": 171.5, "label": "drop", "confidence": 0.74},
+    {"start": 171.5, "end": 198.7, "label": "outro", "confidence": 0.67}
+  ],
+  "markers_suggested": [
+    {"time_sec": 0.0, "label": "INTRO", "confidence": 0.71, "source": "segment"},
+    {"time_sec": 16.2, "label": "VERSE 1", "confidence": 0.79, "source": "segment"},
+    {"time_sec": 44.8, "label": "CHORUS 1", "confidence": 0.87, "source": "segment"},
+    {"time_sec": 96.0, "label": "CHORUS 2", "confidence": 0.9, "source": "segment"},
+    {"time_sec": 142.0, "label": "DROP", "confidence": 0.74, "source": "drop"},
+    {"time_sec": 151.2, "label": "HIGHLIGHT 1", "confidence": 0.88, "source": "highlight"}
+  ],
+  "debug": {
+    "params_resolved": {
+      "window_sec": 2.5,
+      "hop_sec": 0.25,
+      "kernel_size_frames": 64,
+      "peak_prominence": 0.18,
+      "peak_min_distance_sec": 10.0,
+      "repetition_threshold": 0.84,
+      "min_segment_sec": 8.0,
+      "boundary_snap_to_beats": true,
+      "novelty_weights": {"w_ssm": 0.75, "w_energy": 0.25},
+      "drop_detection": true,
+      "energy_peak_top_n": 3,
+      "trim_leading_silence": false,
+      "fast_mode": false,
+      "embedding_model_name": "MIT/ast-finetuned-audioset-10-10-0.4593",
+      "pca_components": 64
+    },
+    "preset_used": {"id": "pop_edm", "name": "Pop / EDM"},
+    "override_used": false,
+    "similarity_matrix": [[1.0, 0.82], [0.82, 1.0]],
+    "novelty_curve": [0.03, 0.12, 0.65, 0.22],
+    "repetition_score": [0.48, 0.63, 0.59, 0.41],
+    "artifacts": {
+      "ssm_heatmap_png": "/tmp/analyzer_debug_xxx/ssm_heatmap.png",
+      "novelty_curve_png": "/tmp/analyzer_debug_xxx/novelty_curve.png"
+    }
+  }
+}

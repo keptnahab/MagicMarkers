@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "selectedSongId": "song-001",
+  "lastOpenedAt": "2026-02-11T00:00:00.000Z",
+  "songs": [
+    {
+      "id": "song-001",
+      "displayName": "Sample Audio Song",
+      "mediaPath": "/absolute/path/to/song-audio.mp3",
+      "mediaType": "audio",
+      "durationSec": 212.345,
+      "bpm": 124,
+      "markers": [
+        {
+          "id": "m-001",
+          "timeSec": 0,
+          "name": "Intro",
+          "color": "#ff4d6d",
+          "type": "MARKER",
+          "comment": "Song start"
+        },
+        {
+          "id": "m-002",
+          "timeSec": 32,
+          "name": "Verse",
+          "color": "#4f9d69",
+          "type": "MARKER"
+        }
+      ],
+      "segments": [
+        {
+          "id": "s-001",
+          "startSec": 0,
+          "endSec": 32,
+          "label": "Intro",
+          "confidence": 0.92
+        },
+        {
+          "id": "s-002",
+          "startSec": 32,
+          "endSec": 64,
+          "label": "Verse",
+          "confidence": 0.89
+        }
+      ],
+      "tc": {
+        "fps": 25,
+        "offsetSec": -2,
+        "allowNegative": false,
+        "artnet": {
+          "enabled": true,
+          "mode": "broadcast",
+          "port": 6454,
+          "freezeOnPause": true,
+          "sendRateHz": 25
+        },
+        "mtc": {
+          "enabled": false,
+          "sendFullFrameOnStart": true,
+          "sendFullFrameOnSeek": true,
+          "freezeOnPause": true
+        }
+      }
+    },
+    {
+      "id": "song-002",
+      "displayName": "Sample Video Song",
+      "mediaPath": "/absolute/path/to/song-video.mp4",
+      "mediaType": "video",
+      "durationSec": 185.2,
+      "markers": [
+        {
+          "id": "m-101",
+          "timeSec": 10,
+          "name": "Verse 1",
+          "color": "#00a8e8",
+          "type": "MARKER"
+        }
+      ],
+      "segments": [],
+      "tc": {
+        "fps": 30,
+        "offsetSec": 1.5,
+        "allowNegative": false,
+        "artnet": {
+          "enabled": false,
+          "mode": "unicast",
+          "ip": "192.168.1.50",
+          "port": 6454,
+          "freezeOnPause": true,
+          "sendRateHz": 30
+        },
+        "mtc": {
+          "enabled": true,
+          "midiOutId": "0",
+          "sendFullFrameOnStart": true,
+          "sendFullFrameOnSeek": true,
+          "freezeOnPause": true
+        }
+      }
+    }
+  ]
+}
